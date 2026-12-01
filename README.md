@@ -368,3 +368,17 @@ mcu/
 | MCU       | Combines all hardware components 
 | Main      | Emulator entry point 
 # microcontroler-emulator
+
+---
+
+### Run the program
+```bash
+make
+make run
+```
+---
+
+### Remove executable
+```bash
+make clean
+```
