@@ -1,0 +1,50 @@
+#include <string.h>
+#include "../header/mcu.h"
+
+MCU mcu_init() {
+    MCU mcu = {0};
+    mcu.core = cpu_core_init();
+    mcu.gpio = gpio_init();
+    return mcu;
+}
+
+int mcu_read(MCU *mcu, uint16_t addr, uint8_t *out) {
+    if(addr >= GPIO_BASE && addr <= GPIO_IN_ADDR) 
+        return gpio_read(&mcu->gpio,addr,out);
+
+    return memory_read(&mcu->mem,addr,out);
+}
+
+int mcu_write(MCU *mcu, uint16_t addr, uint8_t value) {
+    if(addr >= GPIO_BASE && addr <= GPIO_IN_ADDR)
+        return gpio_write(&mcu->gpio,addr,value);
+
+    return memory_write(&mcu->mem,addr,value);
+}
+
+int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
+    if(size > ROM_SIZE) {
+        printf("error: program too big (%zu > %d)\n",size,ROM_SIZE);
+        return 0;
+    }
+
+    memcpy(mcu->mem.rom,program,size);
+    return 1;
+}
+
+int mcu_execute(MCU *mcu, uint64_t max_cycles) {
+    uint8_t last_led = 0; /* DEBUG LINE */
+    while(!(mcu->core.halted) && mcu->cycles != max_cycles) {
+        if(!cpu_step(mcu)) return 0;
+
+        uint8_t led = mcu->gpio.pins & 1; /* DEBUG LINE */
+        if(led != last_led) { /* DEBUG LINE */
+            printf("%s\n",led ? "ON" : "OFF"); /* DEBUG LINE */
+            last_led = led; /* DEBUG LINE */
+        } /* DEBUG LINE */
+
+        mcu->cycles++;
+    }
+
+    return 1;
+}
