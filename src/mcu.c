@@ -32,6 +32,10 @@ int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
     return 1;
 }
 
+/* WARNING
+ *
+ * The lines that have "DEBUG LINE" on them means they are here only for DEBUGING
+ * Reasons, so the original program should not have them */
 int mcu_execute(MCU *mcu, uint64_t max_cycles) {
     uint8_t last_led = 0; /* DEBUG LINE */
     while(!(mcu->core.halted) && mcu->cycles != max_cycles) {
