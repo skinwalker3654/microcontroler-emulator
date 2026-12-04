@@ -126,7 +126,7 @@ The MCU uses a 16-bit address space.
 
 | Address       | Size | Description 
 |---------------|------|-------------
-| 0xF000-0xF003 | 32B  | GPIO 
+| 0xF000-0xF003 | 4B   | GPIO 
 | 0x0000-0x3FF  | 1KB  | RAM
 | 0x0000-0x17FF | 1KB  | ROM
 
