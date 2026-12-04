@@ -71,33 +71,35 @@ enum Opcode {
     STA = 0x42, // mem[addr] = A
     STX = 0x43, // mem[addr] = X
     STY = 0x44, // mem[addr] = Y
+    STAX = 0x45, // mem[X] = A
+    STAY = 0x46, // mem[Y] = A
                 
     /* REGISTER INSTRUCTIONS */
-    INX = 0x45, // X++
-    INY = 0x46, // Y++
-    DEX = 0x47, // X--
-    DEY = 0x48, // Y--
-    AX = 0x49, // X = A
-    AY = 0x50, // Y = A
-    XA = 0x51, // A = X
-    YA = 0x52, // A = Y
+    INX = 0x47, // X++
+    INY = 0x48, // Y++
+    DEX = 0x49, // X--
+    DEY = 0x50, // Y--
+    AX = 0x51, // X = A
+    AY = 0x52, // Y = A
+    XA = 0x53, // A = X
+    YA = 0x54, // A = Y
 
     /* CTRL FLOW INSTRUCTIONS */
-    JMP = 0x53, // PC = addr
-    JZ = 0x54, // IF(ZFLAG) PC = addr
-    JNZ = 0x55, // IF(!ZFLAG) PC = addr
-    JC = 0x56,  // IF(CFLAG) PC = addr
-    JNC = 0x57, // IF(!CFLAG) PC = addr
-    JV = 0x58, // IF(VFLAG) PC = addr
-    JNV = 0x59, // IF(!VFLAG) PC = addr
-    JN = 0x60, // IF(NFLAG) PC = addr
-    JNN = 0x61, // IF(!NFLAG) PC = addr
+    JMP = 0x55, // PC = addr
+    JZ = 0x56, // IF(ZFLAG) PC = addr
+    JNZ = 0x57, // IF(!ZFLAG) PC = addr
+    JC = 0x58,  // IF(CFLAG) PC = addr
+    JNC = 0x59, // IF(!CFLAG) PC = addr
+    JV = 0x60, // IF(VFLAG) PC = addr
+    JNV = 0x61, // IF(!VFLAG) PC = addr
+    JN = 0x62, // IF(NFLAG) PC = addr
+    JNN = 0x63, // IF(!NFLAG) PC = addr
 
     /* STACK INSTRUCTIONS */
-    PUA = 0x62, // PUSH(A)
-    POA = 0x63, // POP(A)
-    CALL = 0x64, // PUSH(PC) PC = addr
-    RET = 0x65, // POP(PC)
+    PUA = 0x64, // PUSH(A)
+    POA = 0x65, // POP(A)
+    CALL = 0x66, // PUSH(PC) PC = addr
+    RET = 0x67, // POP(PC)
 };
 
 typedef struct MCU MCU;

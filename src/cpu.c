@@ -597,6 +597,14 @@ int cpu_step(MCU *mcu) {
             if(!mcu_write(mcu,addr,mcu->core.regs[REG_Y])) return 0;
             break;
         }
+        case STAX: {
+            if(!memory_write(&mcu->mem,(uint16_t)mcu->core.regs[REG_X],mcu->core.regs[REG_A])) return 0;
+            break;
+        } 
+        case STAY: {
+            if(!memory_write(&mcu->mem,(uint16_t)mcu->core.regs[REG_Y],mcu->core.regs[REG_A])) return 0;
+            break;
+        }
 
         case INX: mcu->core.regs[REG_X]++; flags_set_zn(mcu,mcu->core.regs[REG_X]); break;
         case DEX: mcu->core.regs[REG_X]--; flags_set_zn(mcu,mcu->core.regs[REG_X]); break;
