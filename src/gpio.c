@@ -5,7 +5,7 @@ GPIO gpio_init(void) {
 }
 
 static void gpio_update_pins(GPIO *gpio) {
-    gpio->pins = gpio->output & gpio->direction;
+    gpio->pins = (gpio->output & gpio->direction) | (gpio->input & ~gpio->direction);
 }
 
 int gpio_read(GPIO *gpio, uint16_t addr, uint8_t *out) {
@@ -17,7 +17,7 @@ int gpio_read(GPIO *gpio, uint16_t addr, uint8_t *out) {
             *out = gpio->output;
             return 1;
         case GPIO_IN_ADDR:
-            *out = (gpio->output & gpio->direction) | (gpio->input & ~gpio->direction);
+            *out = gpio->input;
             return 1;
         case GPIO_PINS_ADDR:
             *out = gpio->pins;
@@ -44,4 +44,5 @@ int gpio_write(GPIO *gpio, uint16_t addr, uint8_t value) {
 
 void _gpio_set_input(GPIO *gpio, uint8_t value) {
     gpio->input = value;
+    gpio_update_pins(gpio);
 }

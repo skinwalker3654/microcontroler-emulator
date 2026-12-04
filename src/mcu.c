@@ -23,12 +23,18 @@ int mcu_write(MCU *mcu, uint16_t addr, uint8_t value) {
 }
 
 int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
-    if(size > ROM_SIZE) {
-        printf("error: program too big (%zu > %d)\n",size,ROM_SIZE);
+    if(!mcu || !program || size > ROM_SIZE) {
+        printf("error: program too big (%zu > %d) OR corrupted\n",size,ROM_SIZE);
         return 0;
     }
 
+    memset(mcu->mem.rom,0,ROM_SIZE);
     memcpy(mcu->mem.rom,program,size);
+    mcu->core.pc = 0;
+    mcu->core.halted = false;
+    mcu->cycles = 0;
+    mcu->core.sp = STACK_TOP;
+
     return 1;
 }
 
@@ -38,7 +44,7 @@ int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
  * Reasons, so the original program should not have them */
 int mcu_execute(MCU *mcu, uint64_t max_cycles) {
     uint8_t last_led = 0; /* DEBUG LINE */
-    while(!(mcu->core.halted) && mcu->cycles != max_cycles) {
+    while(!mcu->core.halted && mcu->cycles < max_cycles) {
         if(!cpu_step(mcu)) return 0;
 
         uint8_t led = mcu->gpio.pins & 1; /* DEBUG LINE */

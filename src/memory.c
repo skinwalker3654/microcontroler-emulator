@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 int memory_read(Memory *m, uint16_t address, uint8_t *out) {
-    if(!m) {
+    if(!m || !out) {
         printf("error at memory_read: Memory struct passed as NULL\n");
         return 0;
     }

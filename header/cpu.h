@@ -53,7 +53,7 @@ enum Opcode {
     LDA_M = 0x26, // A = mem[ADDR]
     LDX_M = 0x27, // X = mem[ADDR]
     LDY_M = 0x28, // Y = mem[ADDR]
-    LDS_M = 0x29, // PC = mem[ADDR]
+    LDS_M = 0x29, // SP = mem[ADDR]
     ADD_M = 0x30, // A += mem[ADDR]
     SUB_M = 0x31, // A -= mem[ADDR]
     MUL_M = 0x32, // A *= mem[ADDR]
