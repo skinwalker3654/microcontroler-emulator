@@ -100,14 +100,19 @@ static void flags_set_zn(MCU *mcu, uint8_t result) {
     else              mcu->core.flags &= ~FLAG_N;
 }
 
-static void flags_set_c_add(MCU *mcu, uint8_t a, uint8_t b, uint8_t result) {
-    if(result < a) mcu->core.flags |= FLAG_C;   
-    else           mcu->core.flags &= ~FLAG_C;
+static void flags_set_c_add(MCU *mcu, uint16_t result) {
+    if(result > 0xFF) mcu->core.flags |=  FLAG_C;
+    else              mcu->core.flags &= ~FLAG_C;
 }
 
 static void flags_set_c_sub(MCU *mcu, uint8_t a, uint8_t b) {
-    if(a < b) mcu->core.flags |= FLAG_C;    
+    if(a < b) mcu->core.flags |= FLAG_C;
     else      mcu->core.flags &= ~FLAG_C;
+}
+
+static void flags_set_c_mul(MCU *mcu, uint16_t result) {
+    if(result > 0xFF) mcu->core.flags |=  FLAG_C;
+    else              mcu->core.flags &= ~FLAG_C;
 }
 
 static void flags_set_v_add(MCU *mcu, uint8_t a, uint8_t b, uint8_t result) {
@@ -157,17 +162,24 @@ int cpu_step(MCU *mcu) {
             flags_set_zn(mcu,imm);
             break;
         }
+        case LDS_I: {
+            uint16_t imm;
+            if(!cpu_fetch16(mcu,&imm)) return 0;
+            mcu->core.sp = imm;
+            break;
+        }
         case ADD_I: {
             uint8_t imm;
             if(!cpu_fetch8(mcu, &imm)) return 0;
 
             uint8_t a = mcu->core.regs[REG_A];
-            uint8_t result = (uint8_t)(a + imm);
-            mcu->core.regs[REG_A] = result;
+            uint16_t result = (uint16_t)(a + imm);
+            uint8_t final_result = (uint8_t)result;
+            mcu->core.regs[REG_A] = final_result;
 
-            flags_set_zn(mcu,result);
-            flags_set_c_add(mcu,a,imm,result);
-            flags_set_v_add(mcu,a,imm,result);
+            flags_set_zn(mcu,final_result);
+            flags_set_c_add(mcu,result);
+            flags_set_v_add(mcu,a,imm,final_result);
 
             break;
         }
@@ -185,6 +197,20 @@ int cpu_step(MCU *mcu) {
 
             break;
         } 
+        case MUL_I: {
+            uint8_t imm;
+            if(!cpu_fetch8(mcu,&imm)) return 0;
+
+            uint8_t a = mcu->core.regs[REG_A];
+            uint16_t result = (uint16_t)a * imm;
+            uint8_t final_result = (uint8_t)result;
+            mcu->core.regs[REG_A] = final_result;
+
+            flags_set_zn(mcu,final_result);
+            flags_set_c_mul(mcu,result);
+
+            break;
+        }
         case AND_I: {
             uint8_t imm;
             if(!cpu_fetch8(mcu, &imm)) return 0;
@@ -303,7 +329,6 @@ int cpu_step(MCU *mcu) {
             uint16_t addr;
             if(!cpu_fetch16(mcu, &addr)) return 0;
 
-// ── C: borrow από αφαίρεση (unsigned) ──
             uint8_t value;
             if(!mcu_read(mcu,addr,&value)) return 0;
 
@@ -336,6 +361,19 @@ int cpu_step(MCU *mcu) {
 
             break;
         }
+        case LDS_M: {
+            uint16_t addr;
+            if(!cpu_fetch16(mcu,&addr)) return 0;
+
+            uint8_t high;
+            uint8_t low;
+
+            if(!mcu_read(mcu,addr,&high)) return 0;
+            if(!mcu_read(mcu,addr+1,&low)) return 0;
+
+            mcu->core.sp = (uint16_t)low | ((uint16_t)high << 8);
+            break;
+        }
         case ADD_M: {
             uint16_t addr;
             if(!cpu_fetch16(mcu, &addr)) return 0;
@@ -343,12 +381,13 @@ int cpu_step(MCU *mcu) {
             if(!mcu_read(mcu,addr,&value)) return 0;
 
             uint8_t a = mcu->core.regs[REG_A];
-            uint8_t result = (uint8_t)(a + value);
-            mcu->core.regs[REG_A] = result;
+            uint16_t result = (uint16_t)(a + value);
+            uint8_t final_result = (uint8_t)result;
+            mcu->core.regs[REG_A] = final_result;
 
             flags_set_zn(mcu,result);
-            flags_set_c_add(mcu,a,value,result);
-            flags_set_v_add(mcu,a,value,result);
+            flags_set_c_add(mcu,result);
+            flags_set_v_add(mcu,a,value,final_result);
 
             break;
         }
@@ -365,6 +404,22 @@ int cpu_step(MCU *mcu) {
             flags_set_zn(mcu,result);
             flags_set_c_sub(mcu,a,value);
             flags_set_v_sub(mcu,a,value,result);
+
+            break;
+        }
+        case MUL_M: {
+            uint16_t addr;
+            if(!cpu_fetch16(mcu,&addr)) return 0;
+            uint8_t value;
+            if(!mcu_read(mcu,addr,&value)) return 0;
+
+            uint8_t a = mcu->core.regs[REG_A];
+            uint16_t result = (uint16_t)(a * value);
+            uint8_t final_result = (uint8_t)result;
+            mcu->core.regs[REG_A] = final_result;
+
+            flags_set_zn(mcu,final_result);
+            flags_set_c_mul(mcu,final_result);
 
             break;
         }
@@ -509,6 +564,7 @@ int cpu_step(MCU *mcu) {
 
             break;
         }
+
         case STA: {
             uint16_t addr;
             if(!cpu_fetch16(mcu, &addr)) return 0;
@@ -657,6 +713,7 @@ int cpu_step(MCU *mcu) {
                 mcu->core.pc = addr;
             break;
         }
+
         case PUA: {
             if(!cpu_push8(mcu, mcu->core.regs[REG_A])) return 0;
             break;
@@ -698,3 +755,4 @@ int cpu_step(MCU *mcu) {
 
     return 1;
 }
+

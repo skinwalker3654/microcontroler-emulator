@@ -19,6 +19,9 @@ int gpio_read(GPIO *gpio, uint16_t addr, uint8_t *out) {
         case GPIO_IN_ADDR:
             *out = (gpio->output & gpio->direction) | (gpio->input & ~gpio->direction);
             return 1;
+        case GPIO_PINS_ADDR:
+            *out = gpio->pins;
+            return 1;
     }
 
     return 0;

@@ -9,14 +9,14 @@ MCU mcu_init() {
 }
 
 int mcu_read(MCU *mcu, uint16_t addr, uint8_t *out) {
-    if(addr >= GPIO_BASE && addr <= GPIO_IN_ADDR) 
+    if(addr >= GPIO_BASE && addr <= GPIO_PINS_ADDR) 
         return gpio_read(&mcu->gpio,addr,out);
 
     return memory_read(&mcu->mem,addr,out);
 }
 
 int mcu_write(MCU *mcu, uint16_t addr, uint8_t value) {
-    if(addr >= GPIO_BASE && addr <= GPIO_IN_ADDR)
+    if(addr >= GPIO_BASE && addr <= GPIO_OUT_ADDR)
         return gpio_write(&mcu->gpio,addr,value);
 
     return memory_write(&mcu->mem,addr,value);
