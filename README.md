@@ -1,6 +1,6 @@
-# Minimal 8-bit MCU Emulator
+# Minimal 16-bit MCU Emulator
 
-A minimal 8-bit Microcontroller Unit (MCU) emulator written in C.
+A minimal 16-bit Microcontroller Unit (MCU) emulator written in C.
 
 The project aims to emulate a small, custom-designed microcontroller with its own CPU architecture, instruction set (ISA), memory system, and GPIO peripheral.
 
