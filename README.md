@@ -10,13 +10,13 @@ The design prioritizes simplicity, predictable behavior, and low-level hardware 
 
 ## Features
 
-- Custom 8-bit CPU architecture.
+- Custom 16-bit CPU architecture.
 - Custom instruction set (ISA).
 - 3 general-purpose registers.
 - 4 CPU flags.
 - 6 KB ROM.
 - 1 KB RAM.
-- 8 GPIO pins.
+- 16 GPIO pins.
 - 16-bit Program Counter.
 - Stack support.
 - Conditional and unconditional jumps.
@@ -52,20 +52,20 @@ The MCU consists of four primary components:
               │  └───────┘ └───────┘ │
               │                      │
               │  ┌────────────────┐  │
-              │  │   GPIO (8)     │  │
+              │  │   GPIO (16)    │  │
               │  └────────────────┘  │
               └──────────────────────┘
 ```
 
 ## 2. CPU
 
-The CPU is an 8-bit processor with three general-purpose registers.
+The CPU is an 16-bit processor with three general-purpose registers.
 
 ### CPU Structure
 
 ```c
 typedef struct {
-    uint8_t regs[MAX_REGISTERS]; // A, X, Y
+    uint16_t regs[MAX_REGISTERS]; // A, X, Y
 
     uint16_t pc;
     uint16_t sp;
@@ -80,9 +80,9 @@ typedef struct {
 
 | Register | Size   | Description 
 |----------|--------|-------------
-| A        | 8-bit  | Accumulator
-| X        | 8-bit  | General-purpose register 
-| Y        | 8-bit  | General-purpose register 
+| A        | 16-bit | Accumulator
+| X        | 16-bit | General-purpose register 
+| Y        | 16-bit | General-purpose register 
 | PC       | 16-bit | Program Counter 
 | SP       | 16-bit | Stack Pointer 
 | FLAGS    | 8-bit  | CPU status flags 
@@ -126,7 +126,7 @@ The MCU uses a 16-bit address space.
 
 | Address       | Size | Description 
 |---------------|------|-------------
-| 0xF000-0xF003 | 4B   | GPIO 
+| 0xF000-0xF007 | 8B   | GPIO 
 | 0x0000-0x3FF  | 1KB  | RAM
 | 0x0000-0x17FF | 1KB  | ROM
 
@@ -138,7 +138,7 @@ RAM supports both reading and writing.
 
 # 4. Instruction Set Architecture (ISA)
 
-The MCU uses a custom 8-bit instruction set.
+The MCU uses a custom 16-bit instruction set.
 
 Each instruction is represented by a unique 8-bit opcode.
 
@@ -257,10 +257,10 @@ Each pin can operate as:
 
 | Property       | Value 
 |----------------|-------
-| Number of pins | 8 
+| Number of pins | 16 
 | Pin width      | 1 bit 
 | Configuration  | Input / Output 
-| Port width     | 8 bits 
+| Port width     | 16 bits 
 
 ### GPIO Layout
 
@@ -275,17 +275,25 @@ Each pin can operate as:
     │ PIN 5         │
     │ PIN 6         │
     │ PIN 7         │
+    │ PIN 8         │
+    │ PIN 9         │
+    │ PIN 10        │
+    │ PIN 11        │
+    │ PIN 12        │
+    │ PIN 13        │
+    │ PIN 14        │
+    │ PIN 15        │
     └───────────────┘
 ```
 
-The 8 GPIO pins can be represented using an 8-bit register.
+The 16 GPIO pins can be represented using an 16-bit register.
 
 ```c
 typedef struct {
-    uint8_t direction;
-    uint8_t output;
-    uint8_t input;
-    uint8_t pins;
+    uint16_t direction;
+    uint16_t output;
+    uint16_t input;
+    uint16_t pins;
 } GPIO;
 ```
 

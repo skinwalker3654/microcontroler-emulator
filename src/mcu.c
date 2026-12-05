@@ -8,18 +8,18 @@ MCU mcu_init() {
     return mcu;
 }
 
-int mcu_read(MCU *mcu, uint16_t addr, uint8_t *out) {
+int mcu_read16(MCU *mcu, uint16_t addr, uint16_t *out) {
     if(addr >= GPIO_BASE && addr <= GPIO_PINS_ADDR) 
         return gpio_read(&mcu->gpio,addr,out);
 
-    return memory_read(&mcu->mem,addr,out);
+    return memory_read16(&mcu->mem,addr,out);
 }
 
-int mcu_write(MCU *mcu, uint16_t addr, uint8_t value) {
+int mcu_write16(MCU *mcu, uint16_t addr, uint16_t value) {
     if(addr >= GPIO_BASE && addr <= GPIO_OUT_ADDR)
         return gpio_write(&mcu->gpio,addr,value);
 
-    return memory_write(&mcu->mem,addr,value);
+    return memory_write16(&mcu->mem,addr,value);
 }
 
 int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
@@ -43,11 +43,11 @@ int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
  * The lines that have "DEBUG LINE" on them means they are here only for DEBUGING
  * Reasons, so the original program should not have them */
 int mcu_execute(MCU *mcu, uint64_t max_cycles) {
-    uint8_t last_led = 0; /* DEBUG LINE */
+    uint16_t last_led = 0; /* DEBUG LINE */
     while(!mcu->core.halted && mcu->cycles < max_cycles) {
         if(!cpu_step(mcu)) return 0;
 
-        uint8_t led = mcu->gpio.pins & 1; /* DEBUG LINE */
+        uint16_t led = mcu->gpio.pins & 1; /* DEBUG LINE */
         if(led != last_led) { /* DEBUG LINE */
             printf("%s\n",led ? "ON" : "OFF"); /* DEBUG LINE */
             last_led = led; /* DEBUG LINE */

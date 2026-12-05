@@ -13,7 +13,7 @@ typedef struct {
     uint8_t rom[ROM_SIZE];
 } Memory;
 
-int memory_read(Memory *m, uint16_t address, uint8_t *out);
-int memory_write(Memory *m, uint16_t address, uint8_t byte);
+int memory_read16(Memory *m, uint16_t address, uint16_t *out);
+int memory_write16(Memory *m, uint16_t address, uint16_t word);
 
 #endif

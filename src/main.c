@@ -4,18 +4,18 @@ int main(void) {
     MCU mcu = mcu_init();
 
     uint8_t program[] = {
-        LDA_I,0xff,
+        LDA_I,0xff,0xff,
         STA,0xf0,0x00,
-        LDX_I,0,
-        CMX_I,5,
-        JZ,0x00,0x1a,
-        LDA_I,1,
-        STA,0xf0,0x01,
-        LDA_I,0,
-        STA,0xf0,0x01,
+        LDX_I,0x00,0x00,
+        CMX_I,0x00,0x05,
+        JZ,0x00,0x1f,
+        LDA_I,0x00,0x01,
+        STA,0xf0,0x02,
+        LDA_I,0x00,0x00,
+        STA,0xf0,0x02,
         INX,
-        JMP,0x00,0x07,
-        HLT,
+        JMP,0x00,0x09,
+        HLT
     };
 
     mcu_load(&mcu,program,sizeof(program));

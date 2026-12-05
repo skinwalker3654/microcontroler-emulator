@@ -7,7 +7,7 @@
 
 #define MAX_REGISTERS 3
 typedef struct {
-    uint8_t regs[MAX_REGISTERS]; // A X Y
+    uint16_t regs[MAX_REGISTERS]; // A X Y
     uint16_t pc;
     uint16_t sp;
     uint8_t flags; // Z C N V
