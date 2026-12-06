@@ -1,17 +1,23 @@
-SRC = src/*
-CC = gcc
-TAR = mcu
+.PHONY: all mcu assembler run clean
 
-$(TAR): $(SRC)
-	@echo "Compiling microcontroler emulator ..."
-	$(CC) $^ -o $@
+all: mcu assembler
 
-run:
-	@echo "Executing microcontroler code ..."
-	./$(TAR)
+mcu:
+	$(MAKE) -C mcu
+	cp mcu/mcu-emulator .
+
+assembler:
+	$(MAKE) -C assembler
+	cp assembler/asm .
+
+run: all
+	mkdir -p build
+	./asm example.asm
+	mv out.bin build
+	./mcu-emulator build/out.bin 1000
 
 clean:
-	@echo "Removing microcontroler ..."
-	rm $(TAR)
- 
-.PHONY: clean run
+	$(MAKE) -C mcu clean
+	$(MAKE) -C assembler clean
+	rm -f asm mcu-emulator
+	rm -rf build

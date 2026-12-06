@@ -18,7 +18,7 @@ MCU mcu_init(void);
 int mcu_read16(MCU *mcu, uint16_t addr, uint16_t *out);
 int mcu_write16(MCU *mcu, uint16_t addr, uint16_t value);
 
-int mcu_load(MCU *mcu, uint8_t *program, size_t size);
+int mcu_load(MCU *mcu, char *filename);
 int mcu_execute(MCU *mcu, uint64_t max_cycles);
 
 #endif

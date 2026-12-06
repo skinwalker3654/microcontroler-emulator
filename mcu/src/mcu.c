@@ -22,19 +22,36 @@ int mcu_write16(MCU *mcu, uint16_t addr, uint16_t value) {
     return memory_write16(&mcu->mem,addr,value);
 }
 
-int mcu_load(MCU *mcu, uint8_t *program, size_t size) {
-    if(!mcu || !program || size > ROM_SIZE) {
-        printf("error: program too big (%zu > %d) OR corrupted\n",size,ROM_SIZE);
+int mcu_load(MCU *mcu, char *filename) {
+    if(!mcu || !filename) {
+        printf("error: user passe NULL\n");
         return 0;
     }
 
     memset(mcu->mem.rom,0,ROM_SIZE);
-    memcpy(mcu->mem.rom,program,size);
     mcu->core.pc = 0;
     mcu->core.halted = false;
     mcu->cycles = 0;
     mcu->core.sp = STACK_TOP;
 
+    FILE *file = fopen(filename,"rb");
+    if(!file) {
+        printf("error: failed to load program to the mcu\n");
+        return 0;
+    }
+
+    uint8_t byte;
+    for(int i=0; fread(&byte,1,sizeof(uint8_t),file); i++) {
+        if(i >= ROM_SIZE) {
+            printf("error: program too big (%d > %d)\n",i,ROM_SIZE);
+            memset(mcu->mem.rom,0,ROM_SIZE);
+            return 0;
+        }
+
+        mcu->mem.rom[i] = byte;
+    }
+
+    fclose(file);
     return 1;
 }
 
