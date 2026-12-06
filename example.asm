@@ -1,14 +1,14 @@
-    LDA_I #65535
-    STA $61440
-    LDX_I #0
-:LOOP 
-    CMX_I #5
-    JZ $DONE
-    LDA_I #1
-    STA $61442
-    LDA_I #0
-    STA $61442
-    INX
-    JMP $LOOP
-:DONE
-    HLT
+    lda_i #65535
+    sta $61440
+    ldx_i #0
+:loop
+    cmx_i #5
+    jz $done
+    lda_i #1
+    sta $61442
+    lda_i #0
+    sta $61442
+    inx
+    jmp $loop
+:done
+    hlt

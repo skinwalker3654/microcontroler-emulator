@@ -27,8 +27,8 @@ int memory_write16(Memory *m, uint16_t address, uint16_t byte) {
         return 0;
     }
 
-    m->ram[address] = ((uint8_t)byte >> 8) & 0xff;
-    m->ram[address+1] = (uint8_t)byte & 0xff;
+    m->ram[address] = (byte >> 8) & 0xff;
+    m->ram[address+1] = byte & 0xff;
 
     return 1;
 }

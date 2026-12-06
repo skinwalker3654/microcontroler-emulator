@@ -78,7 +78,7 @@ Token lexer_get_next(Lexer *lx) {
         int count = 0;
 
         while(isalnum(lx->source[lx->pos]) || lx->source[lx->pos] == '_') {
-            buffer[count++] = advance(lx);
+            buffer[count++] = toupper(advance(lx));
         }
 
         buffer[count] = '\0';
