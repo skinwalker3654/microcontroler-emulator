@@ -184,64 +184,66 @@ Instructions can use:
 | LDX_M  | 0x27 | X = mem[ADDR] 
 | LDY_M  | 0x28 | Y = mem[ADDR] 
 | LDS_M  | 0x29 | PC = mem[ADDR] 
-| ADD_M  | 0x30 | A += mem[ADDR] 
-| SUB_M  | 0x31 | A -= mem[ADDR] 
-| MUL_M  | 0x32 | A *= mem[ADDR] 
-| AND_M  | 0x33 | A &= mem[ADDR] 
-| OR_M   | 0x34 | A |= mem[ADDR] 
-| XOR_M  | 0x35 | A ^= mem[ADDR]|
-| NOT_M  | 0x36 | mem[ADDR] = ~mem[ADDR] 
-| SHL_M  | 0x37 | A <<= mem[ADDR] 
-| SHR_M  | 0x38 | A >>= mem[ADDR] 
-| CMA_M  | 0x39 | Compare A with mem[ADDR] 
-| CMY_M  | 0x40 | Compare Y with mem[ADDR] 
-| CMX_M  | 0x41 | Compare X with mem[ADDR] 
+| LDAX   | 0x30 | A += mem[ADDR] 
+| LDAY   | 0x31 | A += mem[ADDR] 
+| ADD_M  | 0x32 | A += mem[ADDR] 
+| SUB_M  | 0x33 | A -= mem[ADDR] 
+| MUL_M  | 0x34 | A *= mem[ADDR] 
+| AND_M  | 0x35 | A &= mem[ADDR] 
+| OR_M   | 0x36 | A |= mem[ADDR] 
+| XOR_M  | 0x37 | A ^= mem[ADDR]|
+| NOT_M  | 0x38 | mem[ADDR] = ~mem[ADDR] 
+| SHL_M  | 0x39 | A <<= mem[ADDR] 
+| SHR_M  | 0x40 | A >>= mem[ADDR] 
+| CMA_M  | 0x41 | Compare A with mem[ADDR] 
+| CMY_M  | 0x42 | Compare Y with mem[ADDR] 
+| CMX_M  | 0x43 | Compare X with mem[ADDR] 
 
 ## 4.4 Store Instructions
 
 | Opcode | Hex | Operation 
 |--------|-----|-----------
-| STA    | 0x42 | mem[ADDR] = A 
-| STX    | 0x43 | mem[ADDR] = X 
-| STY    | 0x44 | mem[ADDR] = Y 
-| STAX   | 0x45 | mem[X] = A 
-| STAY   | 0x46 | mem[Y] = A
+| STA    | 0x44 | mem[ADDR] = A 
+| STX    | 0x45 | mem[ADDR] = X 
+| STY    | 0x46 | mem[ADDR] = Y 
+| STAX   | 0x47 | mem[X] = A 
+| STAY   | 0x48 | mem[Y] = A
 
 ## 4.5 Register Instructions
 
 | Opcode | Hex  | Operation |
 |--------|------|-----------|
-| INX    | 0x47 | X++       | 
-| INY    | 0x48 | Y++       |
-| DEX    | 0x49 | X--       |
-| DEY    | 0x50 | Y--       |
-| AX     | 0x51 | X = A     |
-| AY     | 0x52 | Y = A     |
-| XA     | 0x53 | A = X     |
-| YA     | 0x54 | A = Y     |
+| INX    | 0x49 | X++       | 
+| INY    | 0x50 | Y++       |
+| DEX    | 0x51 | X--       |
+| DEY    | 0x52 | Y--       |
+| AX     | 0x53 | X = A     |
+| AY     | 0x54 | Y = A     |
+| XA     | 0x55 | A = X     |
+| YA     | 0x56 | A = Y     |
 
 ## 4.6 Control Flow Instructions
 
 | Opcode | Hex  | Operation  |
 |--------|------|------------|
-| JMP    | 0x55 | PC = ADDR  |
-| JZ     | 0x56 | Jump if Z  |
-| JNZ    | 0x57 | Jump if !Z |
-| JC     | 0x58 | Jump if C  |
-| JNC    | 0x59 | Jump if !C |
-| JV     | 0x60 | Jump if V  |
-| JNV    | 0x61 | Jump if !V |
-| JN     | 0x62 | Jump if N  |
-| JNN    | 0x63 | Jump if !N |
+| JMP    | 0x57 | PC = ADDR  |
+| JZ     | 0x58 | Jump if Z  |
+| JNZ    | 0x59 | Jump if !Z |
+| JC     | 0x60 | Jump if C  |
+| JNC    | 0x61 | Jump if !C |
+| JV     | 0x62 | Jump if V  |
+| JNV    | 0x63 | Jump if !V |
+| JN     | 0x64 | Jump if N  |
+| JNN    | 0x65 | Jump if !N |
 
 ## 4.7 Stack Instructions
 
 | Opcode | Hex  | Operation 
 |--------|------|-----------
-| PUA    | 0x64 | PUSH(A) 
-| POA    | 0x65 | POP(A) 
-| CALL   | 0x66 | PUSH(PC), PC = ADDR 
-| RET    | 0x67 | POP(PC) 
+| PUA    | 0x66 | PUSH(A) 
+| POA    | 0x67 | POP(A) 
+| CALL   | 0x68 | PUSH(PC), PC = ADDR 
+| RET    | 0x69 | POP(PC) 
 
 ---
 

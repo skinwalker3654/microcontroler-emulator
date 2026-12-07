@@ -351,6 +351,20 @@ int cpu_step(MCU *mcu) {
 
             break;
         }
+        case LDAX: {
+            uint16_t value;
+            if(!mcu_read16(mcu,mcu->core.regs[REG_X],&value)) return 0;
+            mcu->core.regs[REG_A] = value;
+            flags_set_zn(mcu,value);
+            break;
+        }
+        case LDAY: {
+            uint16_t value;
+            if(!mcu_read16(mcu,mcu->core.regs[REG_Y],&value)) return 0;
+            mcu->core.regs[REG_A] = value;
+            flags_set_zn(mcu,value);
+            break;
+        }
         case ADD_M: {
             uint16_t addr;
             if(!cpu_fetch16(mcu, &addr)) return 0;
@@ -564,11 +578,11 @@ int cpu_step(MCU *mcu) {
             break;
         }
         case STAX: {
-            if(!memory_write16(&mcu->mem,(uint16_t)mcu->core.regs[REG_X],mcu->core.regs[REG_A])) return 0;
+            if(!mcu_write16(mcu,(uint16_t)mcu->core.regs[REG_X],mcu->core.regs[REG_A])) return 0;
             break;
         } 
         case STAY: {
-            if(!memory_write16(&mcu->mem,(uint16_t)mcu->core.regs[REG_Y],mcu->core.regs[REG_A])) return 0;
+            if(!mcu_write16(mcu,(uint16_t)mcu->core.regs[REG_Y],mcu->core.regs[REG_A])) return 0;
             break;
         }
 

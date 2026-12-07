@@ -128,6 +128,10 @@ Token lexer_get_next(Lexer *lx) {
             return make_token(TOK_LDY_M,NULL,line);
         } else if(strcmp(buffer,"LDS_M")==0) {
             return make_token(TOK_LDS_M,NULL,line);
+        } else if(strcmp(buffer,"LDAX")==0) {
+            return make_token(TOK_LDAX,NULL,line);
+        } else if(strcmp(buffer,"LDAY")==0) {
+            return make_token(TOK_LDAY,NULL,line);
         } else if(strcmp(buffer,"ADD_M")==0) {
             return make_token(TOK_ADD_M,NULL,line);
         } else if(strcmp(buffer,"SUB_M")==0) {
@@ -422,6 +426,12 @@ void print_token(Token tk) {
             break;   
         case TOK_YA:
             printf("%d: YA\n",tk.line);
+            break;
+        case TOK_LDAX:
+            printf("%d: LDAX\n",tk.line);
+            break;
+        case TOK_LDAY:
+            printf("%d: LDAY\n",tk.line);
             break;
     }
 }

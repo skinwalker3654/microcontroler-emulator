@@ -67,6 +67,8 @@ static int instruction_size(TokenType type) {
         case TOK_DEY:
         case TOK_STAX:
         case TOK_STAY:
+        case TOK_LDAX:
+        case TOK_LDAY:
         case TOK_AX:
         case TOK_AY:
         case TOK_XA:
@@ -190,6 +192,8 @@ static int parse_ins(Parser *ps, SymbolTable *table, Instruction *out) {
                 match(ps,TOK_HLT) ||
                 match(ps,TOK_STAX) ||
                 match(ps,TOK_STAY) ||
+                match(ps,TOK_LDAX) ||
+                match(ps,TOK_LDAY) ||
                 match(ps,TOK_INX) ||
                 match(ps,TOK_INY) ||
                 match(ps,TOK_DEX) ||
