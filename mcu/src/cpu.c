@@ -391,7 +391,7 @@ int cpu_step(MCU *mcu) {
             if(!mcu_read16(mcu,addr,&value)) return 0;
 
             uint16_t a = mcu->core.regs[REG_A];
-            uint32_t result = (uint32_t)(a * value);
+            uint32_t result = (uint32_t)a * value;
             uint16_t final_result = (uint16_t)result;
             mcu->core.regs[REG_A] = final_result;
 

@@ -193,7 +193,7 @@ static int parse_ins(Parser *ps, SymbolTable *table, Instruction *out) {
                 match(ps,TOK_INX) ||
                 match(ps,TOK_INY) ||
                 match(ps,TOK_DEX) ||
-                match(ps,TOK_DEX) ||
+                match(ps,TOK_DEY) ||
                 match(ps,TOK_RET) ||
                 match(ps,TOK_PUA) ||
                 match(ps,TOK_POA) ||

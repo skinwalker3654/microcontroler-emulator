@@ -7,7 +7,7 @@ int memory_read16(Memory *m, uint16_t address, uint16_t *out) {
         return 0;
     }
 
-    if(address >= RAM_SIZE-1) {
+    if(address >= STACK_END-1) {
         printf("error at memory_read: Address index '%d' out of memory bounds\n",address);
         return 0;
     }
@@ -22,7 +22,7 @@ int memory_write16(Memory *m, uint16_t address, uint16_t byte) {
         return 0;
     }
 
-    if(address >= RAM_SIZE-1) {
+    if(address >= STACK_END-1) {
         printf("error at memory_write: Address index '%d' out of memory bounds\n",address);
         return 0;
     }

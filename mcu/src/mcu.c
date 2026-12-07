@@ -45,6 +45,7 @@ int mcu_load(MCU *mcu, char *filename) {
         if(i >= ROM_SIZE) {
             printf("error: program too big (%d > %d)\n",i,ROM_SIZE);
             memset(mcu->mem.rom,0,ROM_SIZE);
+            fclose(file);
             return 0;
         }
 
